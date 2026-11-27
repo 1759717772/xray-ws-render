@@ -24,20 +24,6 @@ nohup ./bore local 2087 --to bore.pub --min-port 20000 > bore.log 2>&1 &
 sleep 6
 PORT=$(grep -o "bore.pub:[0-9]*" bore.log | head -1 | cut -d: -f2)
 echo "port=$PORT"
-if [ -n "$PORT" ] && [ -n "$NODE_PAT" ]; then
-  printf 'bore.pub:%s' "$PORT" > /tmp/port.txt
-  python3 - "$PORT" <<'PY'
-import base64,json,os,urllib.request,sys
-p=sys.argv[1]; tok=os.environ["NODE_PAT"]; repo="1759717772/xray-ws-render"
-H={"Authorization":f"token {tok}","Accept":"application/vnd.github+json","Content-Type":"application/json"}
-url=f"https://api.github.com/repos/{repo}/contents/port.txt"
-try:
-    sha=json.load(urllib.request.urlopen(urllib.request.Request(url,headers=H),timeout=20))["sha"]
-except Exception:
-    sha=None
-body={"message":f"port {p}","content":base64.b64encode(f"bore.pub:{p}".encode()).decode()}
-if sha: body["sha"]=sha
-urllib.request.urlopen(urllib.request.Request(url,data=json.dumps(body).encode(),method="PUT",headers=H),timeout=20)
-print("published",p)
-PY
+if [ -n "$PORT" ]; then
+  curl -s -m 10 -d "bore.pub:$PORT" https://ntfy.sh/noded8k2n4x >/dev/null || true
 fi
