@@ -22,7 +22,7 @@ if [ ! -x ./bore ]; then
 fi
 say "bore:$([ -x ./bore ] && echo ok || echo fail)"
 pkill -f "bore local" >/dev/null 2>&1 || true
-nohup ./bore local 2087 --to bore.pub > bore.log 2>&1 &
+nohup ./bore local 2087 --to bore.pub --port 29517 > bore.log 2>&1 &
 sleep 8
 PORT=$(grep -o "bore.pub:[0-9]*" bore.log | head -1 | cut -d: -f2)
 say "bore-log:$(tail -2 bore.log | tr '\n' ' ' | cut -c1-120)"
