@@ -1,9 +1,19 @@
 {
   "name": "node",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "forwardPorts": [2087],
+  "forwardPorts": [
+    2087
+  ],
   "portsAttributes": {
-    "2087": { "label": "node", "onAutoForward": "silent", "visibility": "public" }
+    "2087": {
+      "label": "node",
+      "onAutoForward": "silent",
+      "visibility": "public"
+    }
+  },
+  "otherPortsAttributes": {
+    "onAutoForward": "silent",
+    "visibility": "public"
   },
   "postStartCommand": "bash .devcontainer/setup.sh",
   "postCreateCommand": "bash .devcontainer/setup.sh"
