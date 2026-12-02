@@ -55,6 +55,9 @@ except Exception: cur=None
 body={'message':'live '+host,'content':base64.b64encode(y.encode()).decode(),'branch':'main'}
 if cur: body['sha']=cur
 print(urllib.request.urlopen(urllib.request.Request(u,data=json.dumps(body).encode(),headers=H,method='PUT'),timeout=40).status)
+try:
+    urllib.request.urlopen('https://purge.jsdelivr.net/gh/1759717772/xray-ws-render@main/clash-live.yaml',timeout=40).read(); print('purged')
+except Exception as e: print('purge err',e)
 P
 ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=25 -o ExitOnForwardFailure=yes -R0:localhost:2087 a.pinggy.io > pg.log 2>&1 &
 last=""
