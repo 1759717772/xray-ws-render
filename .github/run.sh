@@ -59,7 +59,7 @@ try:
     urllib.request.urlopen('https://purge.jsdelivr.net/gh/1759717772/xray-ws-render@main/clash-live.yaml',timeout=40).read(); print('purged')
 except Exception as e: print('purge err',e)
 P
-ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=25 -o ExitOnForwardFailure=yes -R0:localhost:2087 a.pinggy.io > pg.log 2>&1 &
+ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=20 -o ServerAliveCountMax=2 -o ExitOnForwardFailure=yes -R0:localhost:2087 a.pinggy.io > pg.log 2>&1 &
 last=""
 END=$((SECONDS+19800))
 while [ $SECONDS -lt $END ]; do
@@ -70,9 +70,16 @@ while [ $SECONDS -lt $END ]; do
     say "gh_up $U ws=$code"
     [ "$code" = "101" ] && timeout 60 python3 pub.py "$H" && say "gh_pub $H"
   fi
-  if ! pgrep -f "a.pinggy.io" >/dev/null; then
-    say "gh_reconnect"
-    ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=25 -o ExitOnForwardFailure=yes -R0:localhost:2087 a.pinggy.io > pg.log 2>&1 &
+  bad=0
+  if [ -n "$last" ]; then
+    code=$(curl -s -m 10 -o /dev/null -w '%{http_code}' "https://$last/cf" -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==')
+    [ "$code" != "101" ] && bad=1
+  fi
+  if ! pgrep -f "a.pinggy.io" >/dev/null || [ $bad = 1 ]; then
+    say "gh_reconnect bad=$bad"
+    pkill -f "a.pinggy.io" 2>/dev/null; sleep 2
+    ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=20 -o ServerAliveCountMax=2 -o ExitOnForwardFailure=yes -R0:localhost:2087 a.pinggy.io > pg.log 2>&1 &
+    sleep 12
   fi
   sleep 10
 done
