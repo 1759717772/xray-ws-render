@@ -1,0 +1,22 @@
+name: node
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "10 * * * *"
+concurrency:
+  group: node
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir -p .github
+          bash .github/run.sh
