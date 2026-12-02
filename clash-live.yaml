@@ -5,18 +5,18 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: zsrxc-52-225-28-8.free.pinggy.net
+    server: qzspg-52-225-28-8.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: zsrxc-52-225-28-8.free.pinggy.net
+    servername: qzspg-52-225-28-8.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: zsrxc-52-225-28-8.free.pinggy.net
+        Host: qzspg-52-225-28-8.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: select
