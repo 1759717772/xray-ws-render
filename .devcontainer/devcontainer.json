@@ -11,10 +11,5 @@
       "visibility": "public"
     }
   },
-  "otherPortsAttributes": {
-    "onAutoForward": "silent",
-    "visibility": "public"
-  },
-  "postStartCommand": "bash .devcontainer/setup.sh",
   "postCreateCommand": "bash .devcontainer/setup.sh"
 }
