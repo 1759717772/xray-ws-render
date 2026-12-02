@@ -16,33 +16,26 @@ J
 pkill -f "xray run -c cfg.json" 2>/dev/null
 setsid nohup ./xray run -c cfg.json > xr.log 2>&1 < /dev/null &
 sleep 4
-say "xr ps=$(pgrep -c xray)"
+say "xr ps=$(pgrep -c xray) local=$(curl -s -m 6 -o /dev/null -w '%{http_code}' http://127.0.0.1:2087/cf)"
 
-# serveo
-pkill -f "serveo.net" 2>/dev/null
-setsid nohup ssh -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=20 -R 80:localhost:2087 serveo.net > sv.log 2>&1 < /dev/null &
-sleep 18
-U=$(grep -oE "https://[a-z0-9.-]+serveo[a-z.]*" sv.log | head -1)
-say "serveo url=${U:-none} ps=$(pgrep -fc serveo.net) log=$(tail -c 200 sv.log | tr '\n' ' ')"
-
-# tunnelto
-if [ ! -x ./tunnelto ]; then
-  curl -sL -o tt.tgz https://github.com/agrinman/tunnelto/releases/download/0.1.20/tunnelto-linux.tar.gz 2>/dev/null
-  tar xzf tt.tgz 2>/dev/null; chmod +x tunnelto 2>/dev/null
+if ! command -v node >/dev/null; then
+  (sudo apt-get update -qq && sudo apt-get install -y -qq nodejs npm) > apt.log 2>&1
 fi
-if [ -x ./tunnelto ]; then
-  pkill -f tunnelto 2>/dev/null
-  setsid nohup ./tunnelto --port 2087 > tt.log 2>&1 < /dev/null &
-  sleep 12
-  U2=$(grep -oE "https://[a-z0-9-]+\.tunnelto\.dev" tt.log | head -1)
-  say "tunnelto url=${U2:-none} ps=$(pgrep -c tunnelto) log=$(tail -c 160 tt.log | tr '\n' ' ')"
+say "node $(node -v 2>/dev/null || echo none)"
+
+if command -v node >/dev/null; then
+  pkill -f localtunnel 2>/dev/null; pkill -f "lt --port" 2>/dev/null
+  (setsid nohup npx --yes localtunnel --port 2087 --subdomain servnode2087 > lt.log 2>&1 < /dev/null &)
+  sleep 25
+  U=$(grep -oE "https://[a-z0-9-]+\.loca\.lt" lt.log | head -1)
+  say "lt url=${U:-none} log=$(tail -c 200 lt.log | tr '\n' ' ')"
+  if [ -n "$U" ]; then say "ltext $(curl -s -m 12 -o /dev/null -w '%{http_code}' -H 'Bypass-Tunnel-Reminder: true' $U/cf)"; fi
 fi
 
-# pinggy (works, 60min)
 pkill -f "a.pinggy.io" 2>/dev/null
 setsid nohup ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=20 -R0:localhost:2087 a.pinggy.io > pg.log 2>&1 < /dev/null &
-sleep 20
+sleep 18
 U3=$(grep -oE "https://[a-z0-9-]+\.free\.pinggy\.net" pg.log | head -1)
-say "pinggy url=${U3:-none} ps=$(pgrep -fc a.pinggy.io)"
+say "pinggy url=${U3:-none}"
 [ -n "$U3" ] && say "pgext $(curl -s -m 12 -o /dev/null -w '%{http_code}' $U3/cf)"
-say "impl2 done"
+say "impl3 done"
