@@ -16,6 +16,9 @@ J
 nohup ./xray run -c cfg.json > xr.log 2>&1 &
 sleep 2
 say "gh xr=$(pgrep -c xray)"
+if [ ! -x ./cloudflared ]; then
+  curl -sL -o cloudflared https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64 && chmod +x cloudflared
+fi
 mkdir -p ~/.ssh; [ -f ~/.ssh/id_ed25519 ] || ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -N "" -q
 cat > pub.py <<'P'
 import json,os,sys,base64,urllib.request
@@ -59,11 +62,12 @@ try:
     urllib.request.urlopen('https://purge.jsdelivr.net/gh/1759717772/xray-ws-render@main/clash-live.yaml',timeout=40).read(); print('purged')
 except Exception as e: print('purge err',e)
 P
-ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=20 -o ServerAliveCountMax=2 -o ExitOnForwardFailure=yes -R0:localhost:2087 a.pinggy.io > pg.log 2>&1 &
+nohup ./cloudflared tunnel --url http://127.0.0.1:2087 --no-autoupdate > cf.log 2>&1 &
+  sleep 20
 last=""
 END=$((SECONDS+19800))
 while [ $SECONDS -lt $END ]; do
-  U=$(grep -oE "https://[a-z0-9.-]+\.pinggy\.(link|net|online)" pg.log 2>/dev/null | tail -1)
+  U=$(grep -oE "https://[a-z0-9-]+\.trycloudflare\.com" cf.log 2>/dev/null | tail -1)
   if [ -n "$U" ] && [ "$U" != "$last" ]; then
     last="$U"; H=${U#https://}
     code=$(curl -s -m 12 -o /dev/null -w '%{http_code}' "$U/cf" -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==')
@@ -78,7 +82,8 @@ while [ $SECONDS -lt $END ]; do
   if ! pgrep -f "a.pinggy.io" >/dev/null || [ $bad = 1 ]; then
     say "gh_reconnect bad=$bad"
     pkill -f "a.pinggy.io" 2>/dev/null; sleep 2
-    ssh -p 443 -o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=20 -o ServerAliveCountMax=2 -o ExitOnForwardFailure=yes -R0:localhost:2087 a.pinggy.io > pg.log 2>&1 &
+    nohup ./cloudflared tunnel --url http://127.0.0.1:2087 --no-autoupdate > cf.log 2>&1 &
+  sleep 20
     sleep 12
   fi
   sleep 10
