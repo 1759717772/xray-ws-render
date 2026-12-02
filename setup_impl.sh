@@ -31,7 +31,8 @@ while true; do
 done
 K
 chmod +x keep.sh
-pkill -f keep.sh 2>/dev/null; pkill -f "a.pinggy.io" 2>/dev/null
+pkill -f keep.sh 2>/dev/null; pkill -f "a.pinggy.io" 2>/dev/null; rm -f /tmp/try.lock
+exec 9>/tmp/try.lock; flock -n 9 || exit 0
 setsid nohup ./keep.sh > /dev/null 2>&1 < /dev/null &
 sleep 25
 U=$(grep -oE "https://[a-z0-9.-]+\.pinggy\.(link|net|online)" pg.log | tail -1)
