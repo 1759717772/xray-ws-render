@@ -5,32 +5,32 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: pinvo-52-160-165-50.free.pinggy.net
+    server: usdqx-52-165-86-24.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: pinvo-52-160-165-50.free.pinggy.net
+    servername: usdqx-52-165-86-24.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: pinvo-52-160-165-50.free.pinggy.net
+        Host: usdqx-52-165-86-24.free.pinggy.net
   - name: ZZ2
     type: vmess
-    server: pvydj-52-160-165-50.free.pinggy.net
+    server: pljgt-52-165-86-24.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: pvydj-52-160-165-50.free.pinggy.net
+    servername: pljgt-52-165-86-24.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: pvydj-52-160-165-50.free.pinggy.net
+        Host: pljgt-52-165-86-24.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: fallback
