@@ -2,6 +2,14 @@
 set -u
 cd "$(dirname "$0")/.."
 say(){ curl -s -m 6 -d "$1" https://ntfy.sh/noded8k2n4x >/dev/null 2>&1 || true; }
+
+# 自续跑：schedule 事件在本仓库从未触发，改为每次运行开始时投递下一轮（排队等本轮结束）
+if [ -n "${NODE_PAT:-}" ]; then
+  curl -s -m 20 -X POST -H "Authorization: Bearer $NODE_PAT" -H "Accept: application/vnd.github+json" \
+    "https://api.github.com/repos/${GITHUB_REPOSITORY:-1759717772/xray-ws-render}/actions/workflows/node.yml/dispatches" \
+    -d '{"ref":"main"}' >/dev/null 2>&1 && say "gh_next queued" || true
+fi
+
 mkdir -p /tmp/xr && cd /tmp/xr
 if [ ! -x xray ]; then
   curl -sL -m 90 -o x.zip https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip
