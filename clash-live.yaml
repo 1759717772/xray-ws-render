@@ -19,18 +19,18 @@ proxies:
         Host: csqcb-52-160-165-50.free.pinggy.net
   - name: ZZ2
     type: vmess
-    server: gzzaf-52-160-165-50.free.pinggy.net
+    server: kbewr-52-160-165-50.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: gzzaf-52-160-165-50.free.pinggy.net
+    servername: kbewr-52-160-165-50.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: gzzaf-52-160-165-50.free.pinggy.net
+        Host: kbewr-52-160-165-50.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: fallback
