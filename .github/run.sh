@@ -90,13 +90,11 @@ startslot(){
 publish(){ local a="${URL1:-}" b="${URL2:-}"; [ -z "$a$b" ] && return 0; timeout 60 python3 pub.py $a $b && say "gh_pub ${a:-none} ${b:-none}"; }
 PUBLISHED=""
 maybe_pub(){ local cur="$URL1|$URL2"; if [ "$cur" != "$PUBLISHED" ]; then publish && PUBLISHED="$cur"; fi; }
-startslot 1; startslot 2; maybe_pub
+startslot 1; maybe_pub
 END=$((SECONDS+19800))
 while [ $SECONDS -lt $END ]; do
   sleep 20
   if [ -n "$URL1" ] && [ "$(probe "$URL1")" != "101" ]; then say "gh_lost1 $URL1"; URL1=""; fi
-  if [ -n "$URL2" ] && [ "$(probe "$URL2")" != "101" ]; then say "gh_lost2 $URL2"; URL2=""; fi
   [ -z "$URL1" ] && startslot 1
-  [ -z "$URL2" ] && startslot 2
   maybe_pub
 done
