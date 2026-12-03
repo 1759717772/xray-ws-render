@@ -5,22 +5,38 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: zrujx-48-217-102-100.free.pinggy.net
+    server: ofixc-52-160-165-50.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: zrujx-48-217-102-100.free.pinggy.net
+    servername: ofixc-52-160-165-50.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: zrujx-48-217-102-100.free.pinggy.net
+        Host: ofixc-52-160-165-50.free.pinggy.net
+  - name: ZZ2
+    type: vmess
+    server: iqbkf-52-160-165-50.free.pinggy.net
+    port: 443
+    uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
+    alterId: 0
+    cipher: auto
+    tls: true
+    servername: iqbkf-52-160-165-50.free.pinggy.net
+    network: ws
+    ws-opts:
+      path: /cf
+      headers:
+        Host: iqbkf-52-160-165-50.free.pinggy.net
 proxy-groups:
   - name: PROXY
-    type: select
-    proxies: [ZZ1, DIRECT]
+    type: fallback
+    proxies: [ZZ1, ZZ2]
+    url: https://api.github.com/zen
+    interval: 120
 rules:
   - GEOIP,CN,DIRECT
   - MATCH,PROXY
