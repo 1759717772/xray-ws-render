@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."
 say(){ curl -s -m 6 -d "$1" https://ntfy.sh/noded8k2n4x >/dev/null 2>&1 || true; }
 mkdir -p /tmp/xr && cd /tmp/xr
 if [ ! -x xray ]; then
-  curl -sL -m 60 -o x.zip https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip
+  curl -sL -m 90 -o x.zip https://github.com/XTLS/Xray-core/releases/latest/download/Xray-linux-64.zip
   (unzip -o -q x.zip || python3 -c "import zipfile;zipfile.ZipFile('x.zip').extractall('.')")
   chmod +x xray
 fi
@@ -23,8 +23,7 @@ cat > pub.py <<'P'
 import json,os,sys,base64,urllib.request
 hosts=[h for h in sys.argv[1:] if h]
 if not hosts: sys.exit(1)
-tok=os.environ['GH_TOKEN']
-U="e70eb4c8-09c1-42a8-b16e-d52704364d09"
+tok=os.environ['GH_TOKEN']; U="e70eb4c8-09c1-42a8-b16e-d52704364d09"
 prox=[]
 for i,h in enumerate(hosts,1):
     prox.append(f"""  - name: ZZ{i}
@@ -65,46 +64,39 @@ try:
     urllib.request.urlopen('https://purge.jsdelivr.net/gh/1759717772/xray-ws-render@main/clash-live.yaml',timeout=40).read()
 except Exception: pass
 P
-SSHO="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=10 -o ServerAliveCountMax=2 -o ExitOnForwardFailure=yes -o ConnectTimeout=15"
+SSHO="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=10 -o ServerAliveCountMax=2 -o ExitOnForwardFailure=no -o ConnectTimeout=15"
 probe(){ curl -s -m 12 -o /dev/null -w '%{http_code}' "https://$1/cf" -H 'Connection: Upgrade' -H 'Upgrade: websocket' -H 'Sec-WebSocket-Version: 13' -H 'Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ=='; }
-URL1=""; URL2=""; PID1=""; PID2=""
-spawn2(){
-  local log=/tmp/xr/t$2.log pidf=/tmp/xr/p$2.pid
-  [ -f "$pidf" ] && kill $(cat "$pidf") 2>/dev/null
-  nohup ssh $SSHO -p 443 -R0:localhost:2087 a.pinggy.io > $log 2>&1 &
-  echo $! > $pidf
-}
-geturl(){ grep -oE "https://[a-z0-9.-]+\.pinggy\.(link|net|online)" /tmp/xr/t$1.log 2>/dev/null | tail -1 | sed 's#https://##'; }
-startslot(){ # $1 slot
-  spawn2 $1
-  local i u
-  for i in $(seq 1 10); do
+URL1=""; URL2=""
+kill_slot(){ local s=$1; if [ -f /tmp/xr/p$s.pid ]; then kill $(cat /tmp/xr/p$s.pid) 2>/dev/null; rm -f /tmp/xr/p$s.pid; fi; }
+startslot(){
+  local s=$1 u="" i c1 c2
+  kill_slot $s; sleep 1
+  nohup ssh $SSHO -p 443 -R0:localhost:2087 a.pinggy.io > /tmp/xr/t$s.log 2>&1 &
+  echo $! > /tmp/xr/p$s.pid
+  for i in 1 2 3 4 5 6 7 8 9 10 11 12; do
     sleep 4
-    u=$(geturl $1)
+    u=$(grep -oE 'https://[a-z0-9.-]+\.free\.pinggy\.net' /tmp/xr/t$s.log 2>/dev/null | tail -1 | sed 's|https://||')
     [ -n "$u" ] && break
   done
-  [ -z "${u:-}" ] && { say "gh_s$1 nourl"; return 1; }
-  local c1 c2
-  c1=$(probe "$u"); sleep 6; c2=$(probe "$u")
-  say "gh_s$1 $u ws=$c1/$c2"
-  [ "$c1" = "101" ] && [ "$c2" = "101" ] || { say "gh_s$1 bad"; return 1; }
-  if [ "$1" = "1" ]; then URL1="$u"; else URL2="$u"; fi
-  return 0
+  if [ -z "$u" ]; then say "gh_s$s nourl"; return 1; fi
+  c1=$(probe "$u"); sleep 5; c2=$(probe "$u")
+  say "gh_s$s $u ws=$c1/$c2"
+  if [ "$c1" = "101" ] && [ "$c2" = "101" ]; then
+    if [ "$s" = "1" ]; then URL1="$u"; else URL2="$u"; fi
+    return 0
+  fi
+  return 1
 }
-publish(){
-  local a="${URL1:-}" b="${URL2:-}"
-  [ -z "$a$b" ] && return
-  timeout 60 python3 pub.py $a $b && say "gh_pub ${a:-none} ${b:-none}"
-}
-startslot 1; publish
-startslot 2; publish
+publish(){ local a="${URL1:-}" b="${URL2:-}"; [ -z "$a$b" ] && return 0; timeout 60 python3 pub.py $a $b && say "gh_pub ${a:-none} ${b:-none}"; }
+PUBLISHED=""
+maybe_pub(){ local cur="$URL1|$URL2"; if [ "$cur" != "$PUBLISHED" ]; then publish && PUBLISHED="$cur"; fi; }
+startslot 1; startslot 2; maybe_pub
 END=$((SECONDS+19800))
 while [ $SECONDS -lt $END ]; do
-  sleep 15
-  ch=0
-  if [ -n "$URL1" ] && [ "$(probe $URL1)" != "101" ]; then say "gh_lost1 $URL1"; URL1=""; startslot 1 && ch=1; fi
-  if [ -n "$URL2" ] && [ "$(probe $URL2)" != "101" ]; then say "gh_lost2 $URL2"; URL2=""; startslot 2 && ch=1; fi
-  [ -z "$URL1" ] && startslot 1 && ch=1
-  [ -z "$URL2" ] && startslot 2 && ch=1
-  [ $ch = 1 ] && publish
+  sleep 20
+  if [ -n "$URL1" ] && [ "$(probe "$URL1")" != "101" ]; then say "gh_lost1 $URL1"; URL1=""; fi
+  if [ -n "$URL2" ] && [ "$(probe "$URL2")" != "101" ]; then say "gh_lost2 $URL2"; URL2=""; fi
+  [ -z "$URL1" ] && startslot 1
+  [ -z "$URL2" ] && startslot 2
+  maybe_pub
 done
