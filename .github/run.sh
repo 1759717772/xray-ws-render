@@ -46,7 +46,7 @@ proxy-groups:
   - name: PROXY
     type: fallback
     proxies: [{names}]
-    url: https://api.github.com/zen
+    url: https://github.com/
     interval: 120
 rules:
   - GEOIP,CN,DIRECT
