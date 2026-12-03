@@ -5,23 +5,23 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: ljstb-3-42-157-173.free.pinggy.net
+    server: lmywt-4-155-252-117.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: ljstb-3-42-157-173.free.pinggy.net
+    servername: lmywt-4-155-252-117.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: ljstb-3-42-157-173.free.pinggy.net
+        Host: lmywt-4-155-252-117.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: fallback
     proxies: [ZZ1]
-    url: https://api.github.com/zen
+    url: https://github.com/
     interval: 120
 rules:
   - GEOIP,CN,DIRECT
