@@ -5,18 +5,18 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: jbvyt-64-236-142-130.free.pinggy.net
+    server: rsjom-64-236-142-130.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: jbvyt-64-236-142-130.free.pinggy.net
+    servername: rsjom-64-236-142-130.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: jbvyt-64-236-142-130.free.pinggy.net
+        Host: rsjom-64-236-142-130.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: fallback
