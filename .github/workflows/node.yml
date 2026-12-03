@@ -17,6 +17,7 @@ jobs:
       - name: run
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_PAT: ${{ secrets.NODE_PAT }}
         run: |
           mkdir -p .github
           bash .github/run.sh
