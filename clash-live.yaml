@@ -5,18 +5,18 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: bhszy-20-80-173-115.free.pinggy.net
+    server: thegy-20-80-173-115.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: bhszy-20-80-173-115.free.pinggy.net
+    servername: thegy-20-80-173-115.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: bhszy-20-80-173-115.free.pinggy.net
+        Host: thegy-20-80-173-115.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: fallback
