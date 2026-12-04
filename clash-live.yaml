@@ -5,18 +5,18 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: uxypl-172-169-238-161.free.pinggy.net
+    server: dbmfi-172-169-238-161.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: uxypl-172-169-238-161.free.pinggy.net
+    servername: dbmfi-172-169-238-161.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: uxypl-172-169-238-161.free.pinggy.net
+        Host: dbmfi-172-169-238-161.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: fallback
