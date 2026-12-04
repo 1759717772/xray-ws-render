@@ -5,18 +5,18 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: egxev-132-196-87-70.free.pinggy.net
+    server: toijn-20-59-238-101.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: egxev-132-196-87-70.free.pinggy.net
+    servername: toijn-20-59-238-101.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: egxev-132-196-87-70.free.pinggy.net
+        Host: toijn-20-59-238-101.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: fallback
