@@ -23,7 +23,8 @@ J
 pgrep -f "xray run -c cfg.json" >/dev/null || nohup ./xray run -c cfg.json > xr.log 2>&1 &
 sleep 2
 say "srvus xr=$(pgrep -c xray)"
-mkdir -p ~/.ssh; [ -f ~/.ssh/id_ed25519 ] || ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -N "" -q
+mkdir -p ~/.ssh
+if [ -n "${SRV_KEY:-}" ]; then printf '%s\n' "$SRV_KEY" > ~/.ssh/id_ed25519; chmod 600 ~/.ssh/id_ed25519; else [ -f ~/.ssh/id_ed25519 ] || ssh-keygen -t ed25519 -f ~/.ssh/id_ed25519 -N "" -q; fi
 cat > pub.py <<'P'
 import json,os,sys,base64,urllib.request
 hosts=[h for h in sys.argv[1:] if h]
