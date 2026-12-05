@@ -90,8 +90,10 @@ starttun(){
   return 1
 }
 publish(){ [ -z "$URL" ] && return 0; timeout 60 python3 pub.py "$URL" && say "lhr_pub $URL"; }
+ghchk(){ local c; c=$(curl -s -m 15 -o /dev/null -w '%{http_code}' https://api.github.com/zen); say "lhr_gh $c"; }
+publish_all(){ publish && ghchk; }
 PUBLISHED=""
-maybe_pub(){ if [ "$URL" != "$PUBLISHED" ]; then publish && PUBLISHED="$URL"; fi; }
+maybe_pub(){ if [ "$URL" != "$PUBLISHED" ]; then publish_all && PUBLISHED="$URL"; fi; }
 starttun; maybe_pub
 END=$((SECONDS+19800))
 while [ $SECONDS -lt $END ]; do
