@@ -1,0 +1,23 @@
+name: node-lhr
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "25 * * * *"
+concurrency:
+  group: node-lhr
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v4
+      - name: run
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_PAT: ${{ secrets.NODE_PAT }}
+        run: |
+          mkdir -p .github
+          bash .github/lhr.sh
