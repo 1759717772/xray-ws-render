@@ -5,18 +5,18 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: 36kdz6nj4vsj3u6ieepvzvu3ka.srv.us
+    server: mlhey-172-149-40-98.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: 36kdz6nj4vsj3u6ieepvzvu3ka.srv.us
+    servername: mlhey-172-149-40-98.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: 36kdz6nj4vsj3u6ieepvzvu3ka.srv.us
+        Host: mlhey-172-149-40-98.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: fallback
