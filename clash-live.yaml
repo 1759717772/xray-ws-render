@@ -5,18 +5,18 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: nemdi-35-174-28-24.free.pinggy.net
+    server: rmq6yo7e4vmjjt5ysf6kvlckie.srv.us
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: nemdi-35-174-28-24.free.pinggy.net
+    servername: rmq6yo7e4vmjjt5ysf6kvlckie.srv.us
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: nemdi-35-174-28-24.free.pinggy.net
+        Host: rmq6yo7e4vmjjt5ysf6kvlckie.srv.us
 proxy-groups:
   - name: PROXY
     type: fallback
