@@ -90,7 +90,7 @@ starttun(){
   if [ "$c1" = "101" ] && [ "$c2" = "101" ]; then URL="$u"; return 0; fi
   return 1
 }
-publish(){ [ -z "$URL" ] && return 0; PUBFILE=clash-live-lhr.yaml timeout 60 python3 pub.py "$URL" && say "lhr_pub $URL"; PUBFILE=clash-live.yaml timeout 60 python3 pub.py "$URL" && say "lhr_pubmain $URL"; }
+publish(){ [ -z "$URL" ] && return 0; PUBFILE=clash-live-lhr.yaml timeout 60 python3 pub.py "$URL" && say "lhr_pub $URL"; }
 ghchk(){ local c; c=$(curl -s -m 15 -o /dev/null -w '%{http_code}' https://api.github.com/zen); say "lhr_gh $c"; }
 publish_all(){ publish && ghchk; }
 PUBLISHED=""
