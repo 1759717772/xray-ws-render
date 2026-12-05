@@ -58,7 +58,8 @@ rules:
   - MATCH,PROXY
 """
 H={'Authorization':'Bearer '+tok,'User-Agent':'xr','Accept':'application/vnd.github+json','Content-Type':'application/json'}
-u='https://api.github.com/repos/1759717772/xray-ws-render/contents/clash-live-lhr.yaml'
+F=os.environ.get('PUBFILE','clash-live-lhr.yaml')
+u='https://api.github.com/repos/1759717772/xray-ws-render/contents/'+F
 try:
     cur=json.loads(urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=30).read()).get('sha')
 except Exception: cur=None
@@ -66,7 +67,7 @@ body={'message':'live '+' '.join(hosts),'content':base64.b64encode(y.encode()).d
 if cur: body['sha']=cur
 print(urllib.request.urlopen(urllib.request.Request(u,data=json.dumps(body).encode(),headers=H,method='PUT'),timeout=40).status)
 try:
-    urllib.request.urlopen('https://purge.jsdelivr.net/gh/1759717772/xray-ws-render@main/clash-live-lhr.yaml',timeout=40).read()
+    urllib.request.urlopen('https://purge.jsdelivr.net/gh/1759717772/xray-ws-render@main/'+F+'',timeout=40).read()
 except Exception: pass
 P
 
@@ -89,7 +90,7 @@ starttun(){
   if [ "$c1" = "101" ] && [ "$c2" = "101" ]; then URL="$u"; return 0; fi
   return 1
 }
-publish(){ [ -z "$URL" ] && return 0; timeout 60 python3 pub.py "$URL" && say "lhr_pub $URL"; }
+publish(){ [ -z "$URL" ] && return 0; PUBFILE=clash-live-lhr.yaml timeout 60 python3 pub.py "$URL" && say "lhr_pub $URL"; PUBFILE=clash-live.yaml timeout 60 python3 pub.py "$URL" && say "lhr_pubmain $URL"; }
 ghchk(){ local c; c=$(curl -s -m 15 -o /dev/null -w '%{http_code}' https://api.github.com/zen); say "lhr_gh $c"; }
 publish_all(){ publish && ghchk; }
 PUBLISHED=""
