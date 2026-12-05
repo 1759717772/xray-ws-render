@@ -61,7 +61,7 @@ rules:
   - MATCH,PROXY
 """
 H={'Authorization':'Bearer '+tok,'User-Agent':'xr','Accept':'application/vnd.github+json','Content-Type':'application/json'}
-u='https://api.github.com/repos/1759717772/xray-ws-render/contents/clash-live.yaml'
+u='https://api.github.com/repos/1759717772/xray-ws-render/contents/clash-live-pinggy.yaml'
 try:
     cur=json.loads(urllib.request.urlopen(urllib.request.Request(u,headers=H),timeout=30).read()).get('sha')
 except Exception: cur=None
@@ -69,7 +69,7 @@ body={'message':'live '+' '.join(hosts),'content':base64.b64encode(y.encode()).d
 if cur: body['sha']=cur
 print(urllib.request.urlopen(urllib.request.Request(u,data=json.dumps(body).encode(),headers=H,method='PUT'),timeout=40).status)
 try:
-    urllib.request.urlopen('https://purge.jsdelivr.net/gh/1759717772/xray-ws-render@main/clash-live.yaml',timeout=40).read()
+    urllib.request.urlopen('https://purge.jsdelivr.net/gh/1759717772/xray-ws-render@main/clash-live-pinggy.yaml',timeout=40).read()
 except Exception: pass
 P
 SSHO="-o StrictHostKeyChecking=no -o UserKnownHostsFile=/dev/null -o ServerAliveInterval=10 -o ServerAliveCountMax=2 -o ExitOnForwardFailure=no -o ConnectTimeout=15"
