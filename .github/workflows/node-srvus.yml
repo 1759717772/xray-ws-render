@@ -18,6 +18,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           NODE_PAT: ${{ secrets.NODE_PAT }}
+          SRV_KEY: ${{ secrets.SRV_KEY }}
         run: |
           mkdir -p .github
           bash .github/srvus.sh
