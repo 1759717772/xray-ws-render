@@ -5,18 +5,18 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: kisye-3-42-157-170.free.pinggy.net
+    server: uwgos-3-42-157-170.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: kisye-3-42-157-170.free.pinggy.net
+    servername: uwgos-3-42-157-170.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: kisye-3-42-157-170.free.pinggy.net
+        Host: uwgos-3-42-157-170.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: fallback
