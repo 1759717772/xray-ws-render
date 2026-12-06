@@ -5,18 +5,18 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: janwm-20-165-24-178.free.pinggy.net
+    server: ffuxz-20-165-24-178.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: janwm-20-165-24-178.free.pinggy.net
+    servername: ffuxz-20-165-24-178.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: janwm-20-165-24-178.free.pinggy.net
+        Host: ffuxz-20-165-24-178.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: fallback
