@@ -5,18 +5,18 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: flwhi-172-190-110-163.free.pinggy.net
+    server: yncok-172-190-110-163.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: flwhi-172-190-110-163.free.pinggy.net
+    servername: yncok-172-190-110-163.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: flwhi-172-190-110-163.free.pinggy.net
+        Host: yncok-172-190-110-163.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: fallback
