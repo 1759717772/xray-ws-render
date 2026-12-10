@@ -5,18 +5,18 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: 7171bde866379a.app.lhr.life
+    server: 11ecb65673c632.app.lhr.life
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: 7171bde866379a.app.lhr.life
+    servername: 11ecb65673c632.app.lhr.life
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: 7171bde866379a.app.lhr.life
+        Host: 11ecb65673c632.app.lhr.life
 proxy-groups:
   - name: PROXY
     type: fallback
