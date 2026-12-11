@@ -5,18 +5,18 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: wbtng-52-156-141-222.free.pinggy.net
+    server: zxhpc-52-156-141-222.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: wbtng-52-156-141-222.free.pinggy.net
+    servername: zxhpc-52-156-141-222.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: wbtng-52-156-141-222.free.pinggy.net
+        Host: zxhpc-52-156-141-222.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: fallback
