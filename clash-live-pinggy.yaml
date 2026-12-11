@@ -5,18 +5,18 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: sophr-20-175-60-60.free.pinggy.net
+    server: ovtew-20-169-53-114.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: sophr-20-175-60-60.free.pinggy.net
+    servername: ovtew-20-169-53-114.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: sophr-20-175-60-60.free.pinggy.net
+        Host: ovtew-20-169-53-114.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: fallback
