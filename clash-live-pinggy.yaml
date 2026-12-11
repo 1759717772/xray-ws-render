@@ -5,18 +5,18 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: ekear-20-81-159-85.free.pinggy.net
+    server: zaauq-20-81-159-85.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: ekear-20-81-159-85.free.pinggy.net
+    servername: zaauq-20-81-159-85.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: ekear-20-81-159-85.free.pinggy.net
+        Host: zaauq-20-81-159-85.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: fallback
