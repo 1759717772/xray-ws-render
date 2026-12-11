@@ -5,18 +5,18 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: btrvw-20-169-53-114.free.pinggy.net
+    server: dvpkn-20-169-53-114.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: btrvw-20-169-53-114.free.pinggy.net
+    servername: dvpkn-20-169-53-114.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: btrvw-20-169-53-114.free.pinggy.net
+        Host: dvpkn-20-169-53-114.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: fallback
