@@ -5,18 +5,18 @@ log-level: warning
 proxies:
   - name: ZZ1
     type: vmess
-    server: pmxbh-20-80-173-103.free.pinggy.net
+    server: cfqjn-20-80-173-103.free.pinggy.net
     port: 443
     uuid: e70eb4c8-09c1-42a8-b16e-d52704364d09
     alterId: 0
     cipher: auto
     tls: true
-    servername: pmxbh-20-80-173-103.free.pinggy.net
+    servername: cfqjn-20-80-173-103.free.pinggy.net
     network: ws
     ws-opts:
       path: /cf
       headers:
-        Host: pmxbh-20-80-173-103.free.pinggy.net
+        Host: cfqjn-20-80-173-103.free.pinggy.net
 proxy-groups:
   - name: PROXY
     type: fallback
